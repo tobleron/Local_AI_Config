@@ -1,0 +1,63 @@
+# Example ~/.hermes/config.yaml for a local llama.cpp endpoint.
+# Replace <REMOTE_HOST> with the host that serves your models, adjust model
+# names and paths to your own, and keep real secrets in ~/.hermes/.env.
+model:
+  default: Qwen4-35B-A3B-Uncensored
+  provider: llama.cpp
+  base_url: http://<REMOTE_HOST>:8080/v1
+  context_length: 262144
+  aliases:
+    remote:
+      provider: custom
+      base_url: http://<REMOTE_HOST>:8080/v1
+      model: Qwen4-35B-A3B-Uncensored
+      context_length: 262144
+    local:
+      provider: custom
+      base_url: http://127.0.0.1:8080/v1
+      model: Gemma-4-E4B-Q6_K_P
+      context_length: 131072
+display:
+  skin: ares
+  personality: concise
+  show_reasoning: false
+  cli_layout: compact
+agent:
+  max_turns: 150
+  reasoning_effort: none
+  reasoning_overrides:
+    Qwen4-35B-A3B-Uncensored: none
+    Gemma-4-E4B-Q6_K_P: none
+delegation:
+  provider: custom
+  model: Holo-3.1-4B-Q6_K
+  base_url: http://localhost:8080/v1
+  api_mode: chat_completions
+custom_providers:
+  - name: llama.cpp
+    base_url: http://<REMOTE_HOST>:8080/v1
+    model: Qwen4-35B-A3B-Uncensored
+    models:
+      Qwen4-35B-A3B-Uncensored:
+        context_length: 262144
+    models_discovered: true
+    context_length: 262144
+  - name: llama.cpp-local
+    base_url: http://127.0.0.1:8080/v1
+    model: Gemma-4-E4B-Q6_K_P
+    models:
+      Gemma-4-E4B-Q6_K_P:
+        context_length: 131072
+    models_discovered: true
+    context_length: 131072
+  - name: mlx-local
+    base_url: http://127.0.0.1:8080/v1
+    model: /path/to/models/Spark-X2.6-4B-MLX
+    models:
+      Gemma-4-E4B-Q6_K_P: {}
+    models_discovered: true
+    context_length: 65536
+telemetry:
+  shared_metrics:
+    enabled: false
+    send: false
